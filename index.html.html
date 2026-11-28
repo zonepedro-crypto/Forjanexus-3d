@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forjanexus 3D - Calculadora</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:#fff;
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 15% 20%,#45208088,transparent 45%),
+ radial-gradient(ellipse at 85% 70%,#075caa77,transparent 45%),
+ linear-gradient(135deg,#080b18,#10172d 55%,#090b19);
+}
+header{
+ padding:28px 20px;
+ text-align:center;
+ background:linear-gradient(90deg,#100b28dd,#111b3ddd);
+ border-bottom:1px solid #6854ad66;
+}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px;color:#b7a1ff}
+header p{color:#b7bed2;margin:8px 0 0}
+main{max-width:1050px;margin:30px auto;padding:0 16px}
+.hero{text-align:center;padding:30px 10px}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0}
+.hero h1 span{color:#9b82ff}
+.hero p{color:#b9c4dd}
+.card{
+ background:linear-gradient(145deg,#171e35ed,#101629ed);
+ border:1px solid #5965a455;
+ border-radius:17px;padding:22px;margin-bottom:18px;
+ box-shadow:0 12px 35px #0005;
+}
+h2{color:#b9a7ff;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+label{display:block;font-size:13px;color:#c6cce0;font-weight:bold;margin-bottom:7px}
+input{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #414e70;background:#0b1225;
+ color:white;font-size:16px;outline:none;
+}
+input:focus{border-color:#987bff}
+input[type=range]{padding:0;accent-color:#987bff}
+.range{display:flex;align-items:center;gap:15px}
+.percent{font-size:22px;font-weight:bold;color:#b7a1ff;min-width:55px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.metric{background:#0d1529;border:1px solid #34415f;border-radius:12px;padding:15px}
+.metric small{display:block;color:#aeb9d0;margin-bottom:7px}
+.metric strong{font-size:21px}
+.highlight{background:linear-gradient(120deg,#31216b,#183d68);border:1px solid #8871ed}
+.highlight strong{font-size:30px;color:#c8baff}
+.green{background:linear-gradient(120deg,#123b36,#142e42);border:1px solid #287e6b}
+.green strong{color:#66e3b0}
+.full{grid-column:1/-1}
+button{
+ border:0;border-radius:10px;padding:14px 18px;
+ font-size:14px;font-weight:bold;cursor:pointer;margin:5px 5px 0 0;
+}
+.primary{background:linear-gradient(90deg,#7551e8,#367cdb);color:white}
+.secondary{background:#34415f;color:white}
+button:hover{filter:brightness(1.15)}
+.status{font-weight:bold;margin-top:12px}
+footer{text-align:center;color:#8994ad;padding:25px;font-size:13px}
+@media(max-width:600px){
+ .grid,.results{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .card{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">Forjanexus 3D</div>
+ <p>Calculadora profissional de impressão e venda</p>
+</header>
+
+<main>
+
+<section class="hero">
+ <h1>Transforme suas impressões em <span>lucro!</span></h1>
+ <p>Controle seus custos e valorize cada boneco produzido.</p>
+</section>
+
+<section class="card">
+<h2>01 — Dados da impressão</h2>
+<div class="grid">
+ <div><label>Filamento utilizado (gramas)</label><input id="g" type="number" min="0" step="0.1" placeholder="Ex: 100"></div>
+ <div><label>Preço do rolo PLA (R$)</label><input id="rolo" type="number" min="0" step=".01" placeholder="Ex: 100"></div>
+ <div><label>Horas de impressão</label><input id="h" type="number" min="0" placeholder="Ex: 5"></div>
+ <div><label>Minutos de impressão</label><input id="m" type="number" min="0" max="59" placeholder="Ex: 30"></div>
+ <div><label>Energia por hora (R$)</label><input id="energia" type="number" min="0" step=".01" placeholder="Ex: 0,80"></div>
+ <div><label>Outros custos (R$)</label><input id="outros" type="number" min="0" step=".01" placeholder="Outros custos"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>02 — Pintura e acabamento</h2>
+<div class="grid">
+ <div><label>Materiais de pintura (R$)</label><input id="tinta" type="number" min="0" step=".01" placeholder="Custo de tinta e materiais"></div>
+ <div><label>Tempo de pintura (minutos)</label><input id="tempo" type="number" min="0" placeholder="Tempo gasto"></div>
+ <div><label>Sua mão de obra por hora (R$)</label><input id="mao" type="number" min="0" step=".50" placeholder="Valor por hora"></div>
+ <div><label>Taxa de venda (%)</label><input id="taxa" type="number" min="0" max="99" step=".1" placeholder="Se houver taxa"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>03 — Defina seu lucro</h2>
+<label>Lucro desejado</label>
+<div class="range">
+ <input id="lucro" type="range" min="10" max="200" step="5" value="50">
+ <span class="percent" id="percent">50%</span>
+</div>
+</section>
+
+<section class="card">
+<h2>04 — Resultado financeiro</h2>
+<div class="results">
+ <div class="metric"><small>Custo do filamento</small><strong id="rf">R$ 0,00</strong></div>
+ <div class="metric"><small>Energia elétrica</small><strong id="re">R$ 0,00</strong></div>
+ <div class="metric"><small>Materiais de pintura</small><strong id="rt">R$ 0,00</strong></div>
+ <div class="metric"><small>Mão de obra</small><strong id="rm">R$ 0,00</strong></div>
+ <div class="metric"><small>Outros custos</small><strong id="ro">R$ 0,00</strong></div>
+ <div class="metric"><small>Custo total</small><strong id="total">R$ 0,00</strong></div>
+
+ <div class="metric highlight full">
+  <small>PREÇO RECOMENDADO DE VENDA</small>
+  <strong id="preco">R$ 0,00</strong>
+ </div>
+ <div class="metric green">
+  <small>Lucro estimado</small>
+  <strong id="lucroFinal">R$ 0,00</strong>
+ </div>
+ <div class="metric">
+  <small>Margem sobre a venda</small>
+  <strong id="margem">0%</strong>
+ </div>
+</div>
+</section>
+
+<section class="card">
+<h2>05 — Teste seu preço de venda</h2>
+<label>Quanto pretende cobrar pelo boneco? (R$)</label>
+<input id="venda" type="number" min="0" step=".50" placeholder="Digite o preço">
+
+<div class="results" style="margin-top:15px">
+ <div class="metric green">
+  <small>Lucro neste preço</small>
+  <strong id="lucroVenda">R$ 0,00</strong>
+ </div>
+ <div class="metric">
+  <small>Margem de lucro</small>
+  <strong id="margemVenda">0%</strong>
+ </div>
+</div>
+<div id="status" class="status">Preencha os dados da impressão.</div>
+
+<button class="primary" type="button" onclick="window.print()">SALVAR RESULTADO EM PDF</button>
+<button class="secondary" id="reset" type="button">RESTAURAR VALORES</button>
+</section>
+
+</main>
+
+<footer>OTAKU 3D — Sua produção, seu negócio, seu lucro.</footer>
+
+<script>
+const defaults={
+ g:0,rolo:0,h:0,m:0,energia:0,outros:0,
+ tinta:0,tempo:0,mao:0,taxa:0,lucro:50,venda:0
+};
+
+const ids=Object.keys(defaults);
+const el=id=>document.getElementById(id);
+const n=id=>Math.max(0,Number(el(id).value)||0);
+const brl=v=>v.toLocaleString('pt-BR',{
+ style:'currency',currency:'BRL'
+});
+
+function calcular(){
+ const filamento=n('g')*n('rolo')/1000;
+ const energia=(n('h')+n('m')/60)*n('energia');
+ const pintura=n('tinta');
+ const mao=n('tempo')/60*n('mao');
+ const outros=n('outros');
+ const custo=filamento+energia+pintura+mao+outros;
+ const taxa=Math.min(n('taxa')/100,.99);
+ const lucroDesejado=n('lucro')/100;
+ const recomendado=custo*(1+lucroDesejado)/(1-taxa);
+ const lucroRecomendado=recomendado*(1-taxa)-custo;
+ const venda=n('venda');
+ const lucroVenda=venda*(1-taxa)-custo;
+
+ el('percent').textContent=n('lucro')+'%';
+ el('rf').textContent=brl(filamento);
+ el('re').textContent=brl(energia);
+ el('rt').textContent=brl(pintura);
+ el('rm').textContent=brl(mao);
+ el('ro').textContent=brl(outros);
+ el('total').textContent=brl(custo);
+ el('preco').textContent=brl(recomendado);
+ el('lucroFinal').textContent=brl(lucroRecomendado);
+ el('margem').textContent=(recomendado>0?lucroRecomendado/recomendado*100:0).toFixed(1)+'%';
+ el('lucroVenda').textContent=brl(lucroVenda);
+ el('margemVenda').textContent=(venda>0?lucroVenda/venda*100:0).toFixed(1)+'%';
+
+ if(custo===0 && venda===0){
+  el('status').textContent='Preencha os dados da impressão.';
+  el('status').style.color='#b9c4dd';
+ }else{
+  el('status').textContent=lucroVenda>=0
+   ?'✓ Este preço cobre seus custos.'
+   :'⚠ Atenção: este preço está abaixo do custo.';
+  el('status').style.color=lucroVenda>=0?'#66e3b0':'#ff8585';
+ }
+}
+
+function restaurar(){
+ ids.forEach(id=>{
+  el(id).value=defaults[id];
+ });
+ calcular();
+}
+
+ids.forEach(id=>el(id).addEventListener('input',calcular));
+el('reset').addEventListener('click',restaurar);
+
+calcular();
+</script>
+</body>
+</html>
